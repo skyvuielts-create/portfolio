@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { ArrowRight, Globe, Mail } from 'lucide-react'
 import { profile, socials } from '@/lib/portfolio-data'
-import { Eyebrow, PortraitPlaceholder } from './eyebrow'
+import { Eyebrow } from './eyebrow'
 import { Reveal } from './reveal'
 
 function SocialIcon({ icon }: { icon: string }) {
@@ -60,7 +60,13 @@ export function ContactSection() {
         <Reveal delay={150}>
           <div className="flex flex-col items-center gap-8 rounded-2xl border border-primary/30 bg-card/90 p-8 backdrop-blur sm:flex-row sm:items-center">
             <div className="relative size-36 shrink-0 overflow-hidden rounded-full border-2 border-primary/50">
-              <PortraitPlaceholder label="Ảnh" />
+              <Image
+                src="/images/portrait.png"
+                alt="Ảnh đại diện Vũ Quang Vinh"
+                fill
+                sizes="144px"
+                className="object-cover object-top"
+              />
             </div>
             <div className="flex flex-col gap-4 text-center sm:text-left">
               <div className="flex flex-col gap-1">

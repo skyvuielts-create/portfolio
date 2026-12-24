@@ -1,6 +1,5 @@
 import Image from 'next/image'
 import { ArrowDown, GraduationCap, Star, Trophy } from 'lucide-react'
-import { PortraitPlaceholder } from './eyebrow'
 import { Reveal } from './reveal'
 
 const stats = [
@@ -72,7 +71,14 @@ export function HeroSection() {
 
         <Reveal delay={150} className="flex justify-center lg:justify-end">
           <div className="relative aspect-[4/5] w-full max-w-md overflow-hidden rounded-2xl border border-primary/30 gold-glow">
-            <PortraitPlaceholder label="Ảnh chân dung của bạn (thay tại public/images/portrait.jpg)" />
+            <Image
+              src="/images/portrait.png"
+              alt="Chân dung Vũ Quang Vinh"
+              fill
+              priority
+              sizes="(min-width: 1024px) 28rem, 90vw"
+              className="object-cover object-top"
+            />
           </div>
         </Reveal>
       </div>
