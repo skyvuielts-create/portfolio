@@ -2,11 +2,66 @@
 
 import Image from 'next/image'
 import { useState } from 'react'
-import { ArrowRight, CircleCheck } from 'lucide-react'
-import { projects, type Project } from '@/lib/portfolio-data'
+import { ArrowRight, CircleCheck, ExternalLink, FileText, FileVideo, FileType2 } from 'lucide-react'
+import { projects, type Project, type ProjectFile } from '@/lib/portfolio-data'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Eyebrow } from './eyebrow'
 import { Reveal } from './reveal'
+
+const fileMeta = {
+  pdf: { icon: FileText, tag: 'PDF' },
+  video: { icon: FileVideo, tag: 'MP4' },
+  doc: { icon: FileType2, tag: 'DOCS' },
+} as const
+
+function ProjectFiles({ files }: { files: ProjectFile[] }) {
+  return (
+    <div className="flex flex-col gap-3 border-t border-border pt-4">
+      <p className="text-xs font-medium tracking-wider text-primary uppercase">Tài liệu bài làm</p>
+      <ul className="flex flex-col gap-2">
+        {files.map((file) => {
+          const { icon: Icon, tag } = fileMeta[file.type]
+          const available = file.href.trim() !== ''
+          const content = (
+            <>
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-primary/15 text-primary">
+                <Icon className="size-4" aria-hidden="true" />
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="truncate text-sm font-medium text-foreground">{file.label}</span>
+                <span className="text-xs text-muted-foreground">
+                  {available ? `${tag} · Mở trong tab mới` : `${tag} · Đang cập nhật`}
+                </span>
+              </span>
+              {available && <ExternalLink className="size-4 shrink-0 text-primary" aria-hidden="true" />}
+            </>
+          )
+          return (
+            <li key={file.type}>
+              {available ? (
+                <a
+                  href={file.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 rounded-lg border border-border bg-background/40 p-2.5 transition hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                >
+                  {content}
+                </a>
+              ) : (
+                <div
+                  aria-disabled="true"
+                  className="flex items-center gap-3 rounded-lg border border-dashed border-border p-2.5 opacity-60"
+                >
+                  {content}
+                </div>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+  )
+}
 
 export function ProjectsSection() {
   const [selected, setSelected] = useState<Project | null>(null)
@@ -71,7 +126,7 @@ export function ProjectsSection() {
       </div>
 
       <Dialog open={selected !== null} onOpenChange={(open) => !open && setSelected(null)}>
-        <DialogContent className="border-primary/30 bg-card text-card-foreground sm:max-w-lg">
+        <DialogContent className="border-primary/30 bg-card text-card-foreground max-h-[90vh] overflow-y-auto sm:max-w-lg">
           {selected && (
             <>
               <div className="relative -mx-4 -mt-4 aspect-[16/8] overflow-hidden rounded-t-xl">
@@ -96,9 +151,7 @@ export function ProjectsSection() {
                   </li>
                 ))}
               </ul>
-              <p className="rounded-md border border-dashed border-border px-3 py-2 text-xs text-muted-foreground">
-                Minh chứng sản phẩm (tệp, liên kết, hình ảnh) sẽ được cập nhật tại đây.
-              </p>
+              <ProjectFiles files={selected.files} />
             </>
           )}
         </DialogContent>

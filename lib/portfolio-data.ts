@@ -18,6 +18,20 @@ export const navItems = [
   { id: 'contact', label: 'Contact' },
 ] as const
 
+export type ProjectFileType = 'pdf' | 'video' | 'doc'
+
+export type ProjectFile = {
+  type: ProjectFileType
+  label: string
+  /**
+   * Đường dẫn tới tệp bài làm. Có thể là:
+   * - Tệp đặt trong thư mục public/files, ví dụ: '/files/bai-1.pdf'
+   * - Liên kết Google Drive / Google Docs / YouTube, ví dụ: 'https://drive.google.com/...'
+   * Để trống ('') khi chưa có tệp — nút sẽ hiển thị "Đang cập nhật".
+   */
+  href: string
+}
+
 export type Project = {
   number: string
   title: string
@@ -26,6 +40,15 @@ export type Project = {
   image: string
   summary: string
   outcomes: string[]
+  files: ProjectFile[]
+}
+
+function lessonFiles(lesson: number, links: Partial<Record<ProjectFileType, string>> = {}): ProjectFile[] {
+  return [
+    { type: 'pdf', label: `Bài ${lesson} – Báo cáo PDF`, href: links.pdf ?? '' },
+    { type: 'video', label: `Bài ${lesson} – Video MP4`, href: links.video ?? '' },
+    { type: 'doc', label: `Bài ${lesson} – Tài liệu Docs`, href: links.doc ?? '' },
+  ]
 }
 
 export const projects: Project[] = [
@@ -42,6 +65,7 @@ export const projects: Project[] = [
       'Áp dụng quy tắc đặt tên tệp rõ ràng',
       'Sao lưu và chia sẻ tài liệu qua Google Drive',
     ],
+    files: lessonFiles(1),
   },
   {
     number: '02',
@@ -56,6 +80,7 @@ export const projects: Project[] = [
       'Đánh giá nguồn tin theo tiêu chí độ tin cậy',
       'Trích dẫn tài liệu đúng chuẩn',
     ],
+    files: lessonFiles(2),
   },
   {
     number: '03',
@@ -70,6 +95,7 @@ export const projects: Project[] = [
       'Tinh chỉnh prompt qua nhiều vòng phản hồi',
       'So sánh chất lượng đầu ra giữa các phiên bản',
     ],
+    files: lessonFiles(3),
   },
   {
     number: '04',
@@ -84,6 +110,7 @@ export const projects: Project[] = [
       'Cùng soạn thảo tài liệu trên Google Docs',
       'Tổ chức họp trực tuyến hiệu quả',
     ],
+    files: lessonFiles(4),
   },
   {
     number: '05',
@@ -98,6 +125,7 @@ export const projects: Project[] = [
       'Thiết kế ấn phẩm trên Canva',
       'Biên tập và kiểm chứng nội dung do AI tạo ra',
     ],
+    files: lessonFiles(5),
   },
   {
     number: '06',
@@ -112,6 +140,7 @@ export const projects: Project[] = [
       'Tôn trọng bản quyền và liêm chính học thuật',
       'Bảo vệ dữ liệu cá nhân khi dùng công cụ AI',
     ],
+    files: lessonFiles(6),
   },
 ]
 
