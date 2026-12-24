@@ -10,12 +10,13 @@ export function Eyebrow({ children }: { children: React.ReactNode }) {
 export function VnuMark({ className = '' }: { className?: string }) {
   return (
     <span className={`flex items-center gap-1.5 ${className}`}>
-      <span
-        aria-hidden="true"
-        className="flex size-8 items-center justify-center rounded-full border-2 border-primary text-[9px] font-bold text-primary"
-      >
-        <span className="size-4 rounded-full border border-primary/70" />
-      </span>
+  <span className="relative flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full ring-1 ring-primary/60">
+  <img
+  src="/images/logo-ul.jpg"
+  alt="Logo Trường Đại học Luật – ĐHQGHN (VNU-UL)"
+  className="size-full scale-150 object-cover"
+  />
+  </span>
       <span className="flex flex-col leading-none">
         <span className="font-serif text-base font-bold text-foreground">VNU</span>
         <span className="text-[7px] tracking-wider text-primary/80">UNIVERSITY OF LAW</span>
