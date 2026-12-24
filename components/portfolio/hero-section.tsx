@@ -3,9 +3,9 @@ import { ArrowDown, GraduationCap, Star, Trophy } from 'lucide-react'
 import { Reveal } from './reveal'
 
 const stats = [
-  { icon: GraduationCap, top: '6', bottom: 'Projects' },
-  { icon: Star, top: 'Multiple', bottom: 'Skills' },
-  { icon: Trophy, top: 'Continuous', bottom: 'Growth' },
+  { icon: GraduationCap, top: '6', bottom: 'Dự án' },
+  { icon: Star, top: 'Đa dạng', bottom: 'Kỹ năng' },
+  { icon: Trophy, top: 'Không ngừng', bottom: 'Phát triển' },
 ]
 
 export function HeroSection() {
@@ -32,15 +32,17 @@ export function HeroSection() {
       <div className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-7xl items-center gap-10 px-5 py-16 lg:grid-cols-2 lg:px-8 lg:py-0">
         <Reveal className="flex flex-col gap-6">
           <div className="flex flex-col gap-1">
-            <p className="font-serif text-4xl text-foreground md:text-5xl">{'Hello, I’m'}</p>
+            <p className="font-serif text-4xl text-foreground md:text-5xl">Xin chào, tôi là</p>
             <h1 className="gold-text font-serif text-5xl font-semibold tracking-tight text-balance uppercase md:text-6xl xl:text-7xl">
               Vũ Quang Vinh
             </h1>
-            <p className="mt-2 text-lg text-foreground md:text-xl">Student at VNU – University of Law</p>
+            <p className="mt-2 font-[family-name:var(--font-crimson)] text-lg text-foreground md:text-xl">
+              Đến từ Trường Đại học Luật - Đại học Quốc Gia Hà Nội
+            </p>
           </div>
 
-          <p className="font-serif text-2xl text-foreground/95 italic md:text-[28px]">
-            Learn. Create. Innovate. Be Responsible.
+          <p className="font-serif text-2xl font-bold text-[#daa94f] capitalize italic md:text-[28px]">
+            Học hỏi. Sáng tạo. Trách Nhiệm
           </p>
 
           <p className="max-w-md text-sm leading-relaxed text-foreground/80">
@@ -50,9 +52,9 @@ export function HeroSection() {
 
           <a
             href="#about"
-            className="flex w-fit items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition hover:brightness-110"
+            className="flex w-fit items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition [font-family:system-ui] hover:brightness-110"
           >
-            Explore My Journey
+            Khám phá hành trình của tôi
             <ArrowDown className="size-4" aria-hidden="true" />
           </a>
 

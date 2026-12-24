@@ -58,7 +58,7 @@ export function AboutSection() {
         </Reveal>
 
         <Reveal delay={240} className="lg:border-l lg:border-primary/40 lg:pl-10">
-          <h3 className="font-serif text-3xl text-foreground">Mục tiêu của tôi</h3>
+          <h3 className="font-serif text-3xl font-bold text-foreground">Mục tiêu của tôi</h3>
           <ul className="mt-6 flex flex-col gap-4">
             {goals.map((goal) => (
               <li key={goal} className="flex items-center gap-3 text-foreground/90">

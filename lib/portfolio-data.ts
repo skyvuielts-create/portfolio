@@ -48,7 +48,7 @@ export const projects: Project[] = [
     title: 'Tìm kiếm và đánh giá thông tin',
     lesson: 'Bài 2',
     section: 'Mục 2.4',
-    image: '/images/project-2.png',
+    image: '/images/project-2.jpg',
     summary:
       'Thực hành tìm kiếm nâng cao và đánh giá độ tin cậy của nguồn thông tin pháp lý, học thuật trên Internet.',
     outcomes: [

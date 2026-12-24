@@ -19,7 +19,7 @@ export function VnuMark({ className = '' }: { className?: string }) {
   </span>
       <span className="flex flex-col leading-none">
         <span className="font-serif text-base font-bold text-foreground">VNU</span>
-        <span className="text-[7px] tracking-wider text-primary/80">UNIVERSITY OF LAW</span>
+        <span className="font-[family-name:var(--font-space-grotesk)] text-[7px] tracking-wider text-primary/80">UNIVERSITY OF LAW</span>
       </span>
     </span>
   )

@@ -1,6 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Be_Vietnam_Pro, Cormorant_Garamond } from 'next/font/google'
+import { Be_Vietnam_Pro, Cormorant_Garamond, Crimson_Text, Space_Grotesk } from 'next/font/google'
 import './globals.css'
 
 const beVietnam = Be_Vietnam_Pro({
@@ -14,6 +14,17 @@ const cormorant = Cormorant_Garamond({
   weight: ['400', '500', '600', '700'],
   style: ['normal', 'italic'],
   variable: '--font-cormorant',
+})
+
+const crimson = Crimson_Text({
+  subsets: ['latin', 'vietnamese'],
+  weight: ['400', '600', '700'],
+  variable: '--font-crimson',
+})
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin', 'vietnamese'],
+  variable: '--font-space-grotesk',
 })
 
 export const metadata: Metadata = {
@@ -42,7 +53,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="vi" className={`${beVietnam.variable} ${cormorant.variable} bg-background`}>
+    <html lang="vi" className={`${beVietnam.variable} ${cormorant.variable} ${crimson.variable} ${spaceGrotesk.variable} bg-background`}>
       <body className="antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
